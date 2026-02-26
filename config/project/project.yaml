@@ -1,0 +1,24 @@
+dateModified: 1772132332
+email:
+  fromEmail: ajones@northernquest.com
+  fromName: NQV3-Craft-5
+  transportType: craft\mail\transportadapters\Sendmail
+meta:
+  __names__:
+    2ed6c4ca-2c45-4475-85a7-e0b68d32c5a1: NQV3-Craft-5 # NQV3-Craft-5
+    46ec04ec-6fe0-4d2b-9af8-79082d91dad4: 'Mega Hero' # Mega Hero
+    432185ca-9b29-4949-9035-9c30b51aa4d1: 'Home Page' # Home Page
+    c140a76b-a4db-449a-8702-1732522505a1: NQV3-Craft-5 # NQV3-Craft-5
+system:
+  edition: solo
+  live: true
+  name: NQV3-Craft-5
+  schemaVersion: 5.9.0.8
+  timeZone: America/Los_Angeles
+users:
+  allowPublicRegistration: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  require2fa: false
+  requireEmailVerification: true

@@ -1,0 +1,109 @@
+{# templates/_partials/side-nav.twig #}
+<nav id="side-nav" class="side-nav" aria-label="Primary">
+  <div class="side-nav__inner">
+    <div class="side-nav__brand">
+      <a href="https://www.northernquest.com/">
+        <img
+          class="side-nav__brand-mark"
+          src="{{ siteUrl('images/q-logo.png') }}"
+          alt="Northern Quest"
+        />
+      </a>
+
+      <a href="https://www.northernquest.com/quest-for-the-million">
+        <img
+          class="side-nav__brand-ribbon"
+          src="{{ siteUrl('images/QFM-logo.png') }}"
+          alt="Quest for the Million"
+        />
+      </a>
+    </div>
+
+    <ul class="side-nav__list">
+      {# Hard-coded for now; later we can swap to Navigation plugin or Craft structure #}
+
+      {% set items = [
+        {
+          label: 'Casino',
+          url: 'https://www.northernquest.com/casino/overview',
+          iconDefault: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/iconSmallCasino.svg',
+          iconHover: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/HoverstateCasino.svg'
+        },
+        {
+          label: 'Concerts &amp; More',
+          url: 'https://www.northernquest.com/live-events/upcoming-shows',
+          iconDefault: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/iconSmallConcerts%20%26%20More.svg',
+          iconHover: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/HoverstateConcerts%20%26%20More.svg'
+        },
+        {
+          label: 'Camas Club',
+          url: 'https://www.northernquest.com/camas-club/overview',
+          iconDefault: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/iconSmallCamas%20Club.svg',
+          iconHover: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/HoverstateCamas%20Club.svg'
+        },
+        {
+          label: 'Hotel',
+          url: 'https://www.northernquest.com/hotel/overview',
+          iconDefault: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/iconSmallHotel.svg',
+          iconHover: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/HoverstateHotel.svg'
+        },
+        {
+          label: 'Spa',
+          url: 'https://www.northernquest.com/spa/overview',
+          iconDefault: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/iconSmallSpa.svg',
+          iconHover: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/HoverstateSpa.svg'
+        },
+        {
+          label: 'Dining &amp; Bars',
+          url: 'https://www.northernquest.com/dining-bars/overview',
+          iconDefault: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/iconSmallDining%20%26%20Bars.svg',
+          iconHover: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/HoverstateDining%20%26%20Bars.svg'
+        },
+        {
+          label: 'Shopping',
+          url: 'https://www.northernquest.com/shopping/overview',
+          iconDefault: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/iconSmallShopping.svg',
+          iconHover: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/HoverstateShopping.svg'
+        },
+        {
+          label: 'Kids &amp; Family',
+          url: 'https://www.northernquest.com/kids-family/overview',
+          iconDefault: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/iconSmallKids%20%26%20Family.svg',
+          iconHover: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/HoverstateKids%20%26%20Family.svg'
+        },
+        {
+          label: 'RV Resort',
+          url: 'https://www.northernquest.com/rv/overview',
+          iconDefault: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/iconSmallRV%20Resort.svg',
+          iconHover: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/HoverstateRV%20Resort.svg'
+        },
+        {
+          label: 'Calendar',
+          url: 'https://www.northernquest.com/calendar',
+          iconDefault: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/iconSmallHappenings.svg',
+          iconHover: 'https://res.cloudinary.com/kalispel/image/fetch/c_lpad,w_24,h_24,f_auto,q_auto/https://ktsitesprodsa.blob.core.windows.net/craftcms/northernquest/interface/icons/menu/HoverstateHappenings.svg'
+        }
+      ] %}
+
+      {% for item in items %}
+        <li class="side-nav__item">
+          <a class="side-nav__link" href="{{ item.url }}">
+            <span class="side-nav__icon" aria-hidden="true">
+              <img class="icon icon--default" width="24" height="24" alt="" src="{{ item.iconDefault }}" />
+              <img class="icon icon--hover" width="24" height="24" alt="" src="{{ item.iconHover }}" />
+            </span>
+            <span class="side-nav__text">{{ item.label|raw }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <div class="side-nav__secondary">
+      <a class="side-nav__secondary-link" href="#">Meetings &amp; Celebrations</a>
+      <a class="side-nav__secondary-link" href="#">Movie Theatre</a>
+      <a class="side-nav__secondary-link" href="#">Golf</a>
+      <a class="side-nav__secondary-link" href="#">Gift Cards</a>
+      <a class="side-nav__secondary-link" href="#">Packages &amp; Specials</a>
+    </div>
+  </div>
+</nav>

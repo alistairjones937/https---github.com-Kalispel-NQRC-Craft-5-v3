@@ -1,0 +1,44 @@
+{# templates/_layout/base.twig #}
+<!doctype html>
+<html lang="en">
+  {% include "_partials/head.twig" %}
+
+  <body>
+    {% include "_partials/header.twig" %}
+
+    <main class="page">
+      {% include "_partials/side-nav.twig" %}
+
+      <div class="page-content">
+        {# Top utility row #}
+        <div class="search-bar">
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-controls="side-nav"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+
+          <input type="text" class="search-input" placeholder="Search..." />
+        </div>
+
+        {# Backdrop for mobile nav #}
+        <div class="nav-backdrop" hidden></div>
+
+        {# Page content slot #}
+        <div class="content">
+          {% block content %}
+          
+          {% endblock %}
+        </div>
+
+        {% include "_partials/footer.twig" %}
+      </div>
+    </main>
+
+    {% include "_partials/scripts.twig" %}
+  </body>
+</html>

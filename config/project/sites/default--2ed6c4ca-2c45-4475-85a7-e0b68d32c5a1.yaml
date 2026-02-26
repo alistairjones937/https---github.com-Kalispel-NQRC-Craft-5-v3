@@ -1,0 +1,8 @@
+baseUrl: $PRIMARY_SITE_URL
+handle: default
+hasUrls: true
+language: en
+name: NQV3-Craft-5
+primary: true
+siteGroup: c140a76b-a4db-449a-8702-1732522505a1 # NQV3-Craft-5
+sortOrder: 1
